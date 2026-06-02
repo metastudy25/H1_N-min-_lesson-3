@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High School English - Lesson 3 Timing Is Everything</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-color: #0d1117;
+    --card-bg: #161b22;
+    --box-bg: #21262d;
+    --text-main: #e6edf3;
+    --text-muted: #8b949e;
+    --accent-purple: #8957e5;
+    --accent-mint: #2ea043;
+    --accent-gold: #e3b341;
+    --border-color: #30363d;
+    --danger: #f85149;
+    --font-en: 'Fraunces', serif;
+    --font-ko: 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-ko); background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; font-size: 16px; }
+  .en-text { font-family: var(--font-en); }
+  
+  header { text-align: center; padding: 25px 20px; border-bottom: 1px solid var(--border-color); background-color: var(--card-bg); box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+  header h1 { font-family: var(--font-en); font-size: 1.8rem; color: var(--accent-gold); margin-bottom: 8px; }
+  header p { font-size: 1rem; color: var(--text-muted); }
+  
+  nav { display: flex; overflow-x: auto; gap: 12px; padding: 15px 20px; background: #010409; position: sticky; top: 0; z-index: 100; scrollbar-width: none; border-bottom: 1px solid var(--border-color); }
+  nav::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 0 0 auto; padding: 10px 22px; border-radius: 50px; border: 1px solid var(--border-color); background: var(--box-bg); color: var(--text-main); cursor: pointer; font-weight: 600; font-size: 1.05rem; transition: all 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .tab-btn.active { background: var(--accent-purple); border-color: var(--accent-purple); color: #fff; box-shadow: 0 0 12px rgba(137, 87, 229, 0.4); }
+  
+  main { padding: 30px 20px; max-width: 900px; margin: 0 auto; min-height: 70vh; }
+  .tab-content { display: none; animation: fadeIn 0.3s ease-in; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  
+  /* Buttons */
+  button { font-family: inherit; cursor: pointer; border: none; outline: none; color: var(--text-main); }
+  .btn { padding: 10px 18px; border-radius: 6px; font-weight: 600; background: var(--box-bg); border: 1px solid var(--border-color); color: var(--text-main); transition: 0.2s; font-size: 0.95rem; }
+  .btn:hover { background: #30363d; }
+  .btn-primary { background: var(--accent-purple); color: #fff; border-color: var(--accent-purple); }
+  .btn-primary:hover { background: #9e6cf9; }
+  .btn-success { background: var(--accent-mint); color: #fff; border-color: var(--accent-mint); }
+  .btn-gold { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
+  
+  /* Vocab Card Tab */
+  .vocab-setup { text-align: center; padding: 40px 0; background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 20px; }
+  .dir-btn { margin: 0 8px; border: 2px solid transparent; background: var(--box-bg); }
+  .dir-btn.selected { border-color: var(--accent-gold); box-shadow: 0 0 10px rgba(227, 179, 65, 0.3); background: rgba(227, 179, 65, 0.1); }
+  
+  /* 수정: 단어 카드 크기 확대 */
+  .card-container { position: relative; width: 100%; max-width: 500px; height: 320px; margin: 30px auto; perspective: 1000px; touch-action: none; display: none; }
+  .card { width: 100%; height: 100%; position: absolute; transform-style: preserve-3d; transition: transform 0.5s; cursor: grab; }
+  .card.flip { transform: rotateY(180deg); }
+  .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; border-radius: 16px; background: var(--box-bg); border: 2px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.5); user-select: none; }
+  
+  /* 수정: 앞면 크기 확대, 뒷면은 2포인트(2pt) 작게 */
+  .card-front { font-family: var(--font-en); font-size: 2.8rem; color: #fff; line-height: 1.2; }
+  .card-back { transform: rotateY(180deg); font-size: calc(2.8rem - 2pt); color: var(--accent-gold); line-height: 1.3; font-weight: 600; }
+  
+  .swipe-indicators { display: flex; justify-content: space-between; margin-top: 25px; text-align: center; font-size: 1.1rem; color: var(--text-muted); display: none; font-weight: bold; }
+  .vocab-stats { text-align: center; margin-top: 20px; font-size: 1.2rem; display: none; background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+  
+  /* 수정: 단어장 2열 정렬 및 가독성 개선 */
+  .vocab-list { margin-top: 40px; background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border-color); padding: 25px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: center; }
+  .vocab-item { display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 12px 18px; background: var(--box-bg); border-radius: 6px; font-size: 1rem; cursor: pointer; border: 1px solid var(--border-color); transition: 0.2s; }
+  .vocab-item:hover { border-color: var(--accent-purple); background: rgba(137, 87, 229, 0.1); }
+
+  @media (max-width: 600px) {
+    .vocab-list { grid-template-columns: 1fr; }
+  }
+  
+  /* Chunking Tab - Vertical Parallel Layout */
+  .passage-selector { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+  .mode-selector { margin-bottom: 30px; display: flex; gap: 12px; background: var(--card-bg); padding: 18px; border-radius: 10px; justify-content: center; border: 1px solid var(--border-color); }
+  .chunk-sentence { background: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .chunk-header { display: flex; justify-content: space-between; border-bottom: 2px solid var(--border-color); padding-bottom: 18px; margin-bottom: 20px; align-items: flex-start; }
+  .chunk-full-en { font-family: var(--font-en); font-size: 1.3rem; font-weight: 600; cursor: pointer; color: var(--accent-purple); margin-bottom: 10px; line-height: 1.5; }
+  .chunk-full-ko { font-size: 1.1rem; color: var(--text-muted); line-height: 1.5; }
+  
+  .chunk-parts { display: flex; flex-direction: row; flex-wrap: wrap; gap: 15px; }
+  .chunk-item { display: flex; flex-direction: column; background: var(--box-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; flex: 1 1 calc(50% - 15px); min-width: 250px; transition: transform 0.2s, border-color 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .chunk-item:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+  .chunk-en { font-family: var(--font-en); color: var(--text-main); font-weight: 600; font-size: 1.15rem; cursor: pointer; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; margin-bottom: 10px; width: 100%; }
+  .chunk-ko { font-size: 1.05rem; color: var(--accent-gold); cursor: pointer; width: 100%; font-weight: 500; }
+  
+  .hidden-chunk { background: #30363d; color: transparent !important; border-radius: 4px; position: relative; user-select: none; border-color: transparent !important; }
+  .hidden-chunk::after { content: "?"; color: var(--text-muted); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--font-en); font-size: 1.2rem; }
+  
+  /* Writing Tab */
+  .write-modes { display: flex; gap: 12px; margin-bottom: 30px; justify-content: center; background: var(--card-bg); padding: 18px; border-radius: 10px; border: 1px solid var(--border-color); }
+  .write-item { background: var(--card-bg); padding: 28px; border-radius: 12px; margin-bottom: 30px; border: 1px solid var(--border-color); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+  .write-ko { font-size: 1.2rem; margin-bottom: 12px; font-weight: bold; line-height: 1.5; color: #fff; }
+  .write-hint { font-size: 1rem; color: var(--accent-mint); margin-bottom: 18px; font-weight: 500; }
+  
+  .word-bank, .word-slot { display: flex; flex-wrap: wrap; gap: 10px; min-height: 70px; padding: 18px; background: var(--box-bg); border-radius: 8px; margin-bottom: 18px; border: 2px dashed var(--border-color); }
+  .word-chip { padding: 8px 16px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; cursor: pointer; font-family: var(--font-en); font-size: 1.15rem; user-select: none; transition: 0.2s; color: var(--text-main); font-weight: 500; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+  .word-chip:hover { background: var(--accent-purple); color: #fff; border-color: var(--accent-purple); transform: translateY(-2px); }
+  
+  .write-textarea { width: 100%; height: 110px; background: var(--box-bg); color: var(--text-main); border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; font-family: var(--font-en); font-size: 1.15rem; margin-bottom: 18px; resize: vertical; display: none; }
+  .write-textarea:focus { outline: none; border-color: var(--accent-purple); }
+  
+  .write-result { margin-top: 20px; padding: 20px; border-radius: 8px; display: none; background: var(--box-bg); font-size: 1.1rem; line-height: 1.6; border: 1px solid var(--border-color); }
+  .res-word { display: inline-block; margin-right: 6px; font-family: var(--font-en); }
+  .res-correct { color: var(--accent-mint); }
+  .res-wrong { color: var(--danger); text-decoration: line-through; }
+  .res-correction { color: var(--accent-mint); margin-left: 4px; font-weight: bold; }
+  .res-missing { color: var(--accent-gold); font-weight: bold; }
+  .res-extra { color: var(--text-muted); font-style: italic; }
+  .res-answer { margin-top: 15px; color: var(--accent-purple); font-family: var(--font-en); border-top: 1px dashed var(--border-color); padding-top: 15px; font-size: 1.25rem; font-weight: 600; }
+  
+  /* Grammar Game */
+  .grammar-status { display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; color: var(--accent-gold); font-size: 1.15rem; }
+  .grammar-q-container { background: var(--card-bg); padding: 35px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 6px 12px rgba(0,0,0,0.3); }
+  .grammar-q { font-family: var(--font-en); font-size: 1.35rem; margin-bottom: 30px; line-height: 1.6; color: #fff; }
+  .grammar-opts { display: flex; flex-direction: column; gap: 14px; }
+  .g-opt { padding: 18px 22px; background: var(--box-bg); border: 2px solid var(--border-color); border-radius: 10px; cursor: pointer; font-family: var(--font-en); text-align: left; transition: all 0.2s ease; font-size: 1.15rem; color: #c9d1d9; font-weight: 500; }
+  .g-opt:hover { background: #30363d; border-color: #8b949e; transform: translateX(5px); }
+  .g-opt.correct { background: rgba(46, 160, 67, 0.2); border-color: var(--accent-mint); color: #fff; font-weight: 700; }
+  .g-opt.wrong { background: rgba(248, 81, 73, 0.15); border-color: var(--danger); color: #fff; }
+  .g-exp { margin-top: 25px; padding: 20px; background: rgba(137, 87, 229, 0.1); border-left: 5px solid var(--accent-purple); display: none; font-size: 1.1rem; line-height: 1.6; color: #e6edf3; border-radius: 0 8px 8px 0; }
+  .g-result-screen { text-align: center; display: none; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+  
+  /* Variants */
+  .variant-box { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 35px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+  .v-passage { background: var(--box-bg); padding: 25px; border-radius: 8px; font-family: var(--font-en); font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px; border-left: 4px solid var(--text-muted); color: #e6edf3; }
+  .v-q-box { margin-bottom: 35px; border-bottom: 1px solid var(--border-color); padding-bottom: 30px; background: var(--card-bg); }
+  .v-q-box:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .v-q-type { display: inline-block; padding: 5px 12px; background: var(--accent-purple); color: #fff; font-size: 0.9rem; border-radius: 6px; margin-bottom: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+  .v-q { font-weight: bold; margin-bottom: 15px; font-size: 1.2rem; color: #fff; }
+  .v-sentence { font-family: var(--font-en); background: rgba(46, 160, 67, 0.08); padding: 18px; border-radius: 8px; margin-bottom: 20px; color: var(--accent-mint); font-size: 1.15rem; line-height: 1.5; border: 1px solid rgba(46, 160, 67, 0.2); }
+  .v-opts { margin-bottom: 20px; font-family: var(--font-en); display: flex; flex-direction: column; gap: 10px; font-size: 1.1rem; }
+  .v-opt-item { background: var(--box-bg); padding: 12px 15px; border-radius: 6px; border: 1px solid var(--border-color); }
+  .v-ans-box { display: none; background: rgba(227, 179, 65, 0.1); padding: 20px; border-radius: 8px; border-left: 5px solid var(--accent-gold); font-size: 1.1rem; margin-top: 15px; }
+  .v-ans-text { font-weight: bold; color: var(--accent-gold); margin-bottom: 8px; font-size: 1.15rem; }
+  
+  footer { text-align: center; padding: 30px 20px; margin-top: 50px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; background: var(--card-bg); }
+  
+  .text-center { text-align: center; }
+  .mt-10 { margin-top: 10px; }
+  .mt-20 { margin-top: 20px; }
+  .ml-10 { margin-left: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Lesson 3: Timing Is Everything</h1>
+  <p>고등 공통영어1 내신 완벽 대비 | YBM(민)</p>
+</header>
+
+<nav>
+  <button class="tab-btn active" data-target="tab-vocab">🃏 단어 카드</button>
+  <button class="tab-btn" data-target="tab-chunk">📖 직독직해</button>
+  <button class="tab-btn" data-target="tab-write">✍️ 영작</button>
+  <button class="tab-btn" data-target="tab-grammar">🎮 문법 게임</button>
+  <button class="tab-btn" data-target="tab-variant">📝 변형문제</button>
+</nav>
+
+<main>
+  <div id="tab-vocab" class="tab-content active">
+    <div class="vocab-setup" id="vocab-setup">
+      <h2 style="color:var(--text-main); margin-bottom: 10px;">단어 학습 방향 선택</h2>
+      <div class="mt-20">
+        <button class="btn dir-btn selected" data-dir="en2ko">영어 → 한글</button>
+        <button class="btn dir-btn" data-dir="ko2en">한글 → 영어</button>
+      </div>
+      <button class="btn btn-primary mt-20" id="btn-start-vocab" style="font-size:1.15rem; padding: 12px 35px; box-shadow: 0 4px 6px rgba(137,87,229,0.3);">학습 시작</button>
+      <p class="mt-20" style="font-size:0.95rem; color:var(--text-muted); line-height: 1.6;">
+        * 카드를 클릭하면 뒤집힙니다.<br>
+        * 분류: ⬅️ 모름 / ⬆️ 조금 헷갈림 / ➡️ 완벽히 앎<br>(마우스 드래그 또는 키보드 방향키)
+      </p>
+    </div>
+    
+    <div id="vocab-game" style="display:none;">
+      <div class="text-center" id="vocab-round-info" style="color:var(--accent-gold); font-weight:bold; font-size: 1.15rem;">1회차 학습 중...</div>
+      
+      <div class="card-container" id="card-container">
+        </div>
+      
+      <div class="swipe-indicators" id="swipe-indicators">
+        <div style="color:var(--danger)">⬅️ 다시 학습</div>
+        <div style="color:var(--accent-purple)">⬆️ 헷갈림</div>
+        <div style="color:var(--accent-mint)">➡️ 통과</div>
+      </div>
+    </div>
+    
+    <div class="vocab-stats" id="vocab-stats"></div>
+    
+    <div class="vocab-list" id="vocab-list">
+      </div>
+  </div>
+
+  <div id="tab-chunk" class="tab-content">
+    <div class="passage-selector" id="chunk-p-selector"></div>
+    <div class="mode-selector">
+      <button class="btn chunk-mode-btn btn-primary" data-mode="show-all">전체 보기</button>
+      <button class="btn chunk-mode-btn" data-mode="hide-ko">한글 가리기</button>
+      <button class="btn chunk-mode-btn" data-mode="hide-en">영어 가리기</button>
+    </div>
+    <div id="chunk-content"></div>
+  </div>
+
+  <div id="tab-write" class="tab-content">
+    <div class="write-modes">
+      <button class="btn write-mode-btn btn-primary" data-mode="arrange">🧩 단어 배열</button>
+      <button class="btn write-mode-btn" data-mode="hint">💡 힌트 영작</button>
+      <button class="btn write-mode-btn" data-mode="direct">⌨️ 직접 영작</button>
+    </div>
+    <div id="write-content"></div>
+  </div>
+
+  <div id="tab-grammar" class="tab-content">
+    <div id="grammar-game-area">
+      <div class="grammar-status">
+        <span id="g-score">점수: 0</span>
+        <span id="g-combo" style="color:var(--accent-mint); display:none;">🔥 2 Combo!</span>
+        <span id="g-progress">1 / 20</span>
+      </div>
+      <div class="grammar-q-container" id="grammar-q-container">
+        <div class="grammar-q" id="g-q-text"></div>
+        <div class="grammar-opts" id="g-opts-area"></div>
+        <div class="g-exp" id="g-exp-area"></div>
+        <div class="text-center mt-20">
+          <button class="btn btn-primary" id="g-next-btn" style="display:none; padding: 12px 35px; font-size: 1.15rem;">다음 문제</button>
+        </div>
+      </div>
+    </div>
+    <div class="g-result-screen" id="g-result-screen">
+      <h2 style="color:var(--accent-gold); font-size:2.2rem; margin-bottom:15px;">학습 완료!</h2>
+      <p id="g-final-score" style="font-size:1.3rem; margin-bottom:25px; line-height: 1.5; color:var(--text-main);"></p>
+      <button class="btn btn-primary" id="btn-g-restart" style="padding: 12px 25px; font-size: 1.1rem;">다시 풀기</button>
+      <button class="btn btn-gold" id="btn-g-review" style="margin-left:10px; padding: 12px 25px; font-size: 1.1rem;">전체 정답 확인</button>
+      
+      <div id="g-review-area" style="margin-top:40px; text-align:left; display:none;"></div>
+    </div>
+  </div>
+
+  <div id="tab-variant" class="tab-content">
+    <div class="passage-selector" id="variant-p-selector"></div>
+    <div id="variant-content"></div>
+  </div>
+</main>
+
+<footer>
+  <p>AI Generated Interactive Learning App</p>
+  <p>이든관리형학습센터 엠베스트SE미사이든학원 | 원장 황붕주</p>
+  <p style="margin-top: 5px;">미사강변대로 80 그린프라자 7층 ☎ 010-8442-2817</p>
+</footer>
+
+<script>
+// --- DATA STRUCTURES ---
+
+// Exactly 60 Vocab Words from Lesson 3
+const VOCAB = [
+  ["useful", "유용한"], ["tip", "조언, 팁"], ["work out", "운동하다"],
+  ["stomachache", "복통"], ["various", "다양한"], ["issue", "문제"],
+  ["blood", "혈액, 피"], ["rush", "몰려들다, 급히 움직이다"], ["digestive", "소화의"],
+  ["system", "체계, 기관계"], ["break down", "분해하다"], ["absorb", "흡수하다"],
+  ["nutrient", "영양소"], ["muscle", "근육"], ["supply", "공급하다"],
+  ["oxygen", "산소"], ["require", "요구하다, 필요로 하다"], ["digestion", "소화"],
+  ["process", "과정"], ["pause", "잠시 멈추다"], ["return", "돌아오다"],
+  ["lift weights", "역기를 들다"], ["harmful", "해로운"], ["unpleasant", "불쾌한"],
+  ["fuel", "연료"], ["provide", "제공하다"], ["glycogen", "글리코겐"],
+  ["carbohydrate", "탄수화물"], ["glucose", "포도당"], ["store", "저장하다"],
+  ["liver", "간"], ["completely", "완전히"], ["empty", "비어있는"],
+  ["challenge", "도전, 힘든 일"], ["blood sugar level", "혈당치"], ["lack", "부족하다, 결핍"],
+  ["unusually", "유난히, 평소와 다르게"], ["outcome", "결과"], ["end up", "결국 ~하게 되다"],
+  ["suffer from", "~로 고통받다"], ["nausea", "메스꺼움"], ["headache", "두통"],
+  ["faint", "기절하다"], ["intense", "강렬한, 격렬한"], ["use up", "다 써버리다"],
+  ["loss", "손실"], ["recommend", "권장하다, 추천하다"], ["contain", "포함하다"],
+  ["replace", "대체하다, 보충하다"], ["basically", "기본적으로"], ["weigh", "무게가 나가다"],
+  ["do the math", "계산하다"], ["consume", "섭취하다, 소비하다"], ["equal", "동일한, 같은"],
+  ["bowl", "그릇"], ["discomfort", "불편함"], ["vary", "다양하다, 다르다"],
+  ["factor", "요인, 요소"], ["gender", "성별"], ["matter", "중요하다"]
+];
+
+const PASSAGES = [
+  {
+    id: "p1", name: "식후 바로 운동하면 안 되는 이유", title: "Timing Is Everything: Part 1",
+    sentences: [
+      {
+        en: "Welcome back to Today's Health. Today we're going to be talking about exercise.",
+        ko: "Today's Health에 다시 오신 것을 환영합니다. 오늘 우리는 운동에 관해 이야기할 것입니다.",
+        chunks: [["Welcome back to Today's Health.", "Today's Health에 다시 오신 것을 환영합니다."], ["Today we're going to be talking", "오늘 우리는 이야기할 것입니다"], ["about exercise.", "운동에 관해"]]
+      },
+      {
+        en: "Dr. Victoria Hill is here, and she is going to share some useful tips.",
+        ko: "Victoria Hill 박사님이 여기 계시며, 몇 가지 유용한 조언을 공유해 주실 것입니다.",
+        chunks: [["Dr. Victoria Hill is here,", "Victoria Hill 박사님이 여기 계십니다,"], ["and she is going to share", "그리고 그녀는 공유해 주실 것입니다"], ["some useful tips.", "몇 가지 유용한 조언을"]]
+      },
+      {
+        en: "So, Dr. Hill, let's start with a question about my experience last month.",
+        ko: "자, Hill 박사님, 지난달 제 경험에 관한 질문으로 시작해 보겠습니다.",
+        chunks: [["So, Dr. Hill,", "자, Hill 박사님,"], ["let's start with a question", "질문으로 시작해 보겠습니다"], ["about my experience last month.", "지난달 제 경험에 관한"]]
+      },
+      {
+        en: "I worked out right after dinner and got a stomachache. Why did that happen?",
+        ko: "저는 저녁 식사 직후에 운동을 했고 복통을 겪었습니다. 왜 그런 일이 일어났을까요?",
+        chunks: [["I worked out right after dinner", "저는 저녁 식사 직후에 운동을 했습니다"], ["and got a stomachache.", "그리고 복통을 겪었습니다."], ["Why did that happen?", "왜 그런 일이 일어났을까요?"]]
+      },
+      {
+        en: "Well, the problem is that you exercised too soon after eating. This can cause various stomach issues.",
+        ko: "음, 문제는 당신이 식후 너무 빨리 운동했다는 것입니다. 이것은 다양한 위장 문제를 일으킬 수 있습니다.",
+        chunks: [["Well, the problem is", "음, 문제는 ~라는 것입니다"], ["that you exercised too soon", "당신이 너무 빨리 운동했다는 것"], ["after eating.", "식후에"], ["This can cause various stomach issues.", "이것은 다양한 위장 문제를 일으킬 수 있습니다."]]
+      },
+      {
+        en: "When you eat, blood rushes to the digestive system to help break down the food and absorb its nutrients.",
+        ko: "당신이 밥을 먹을 때, 피는 음식물을 분해하고 영양소를 흡수하는 것을 돕기 위해 소화 기관으로 몰려든다.",
+        chunks: [["When you eat,", "당신이 먹을 때,"], ["blood rushes to the digestive system", "혈액이 소화 기관으로 몰려듭니다"], ["to help break down the food", "음식 분해를 돕기 위해"], ["and absorb its nutrients.", "그리고 그것의 영양소를 흡수하기 위해."]]
+      },
+      {
+        en: "But when you start to exercise, blood moves from the digestive system to your muscles.",
+        ko: "하지만 운동을 시작하면, 혈액은 소화 기관에서 근육으로 이동합니다.",
+        chunks: [["But when you start to exercise,", "하지만 당신이 운동을 시작하면,"], ["blood moves from the digestive system", "혈액은 소화 기관에서 이동합니다"], ["to your muscles.", "당신의 근육으로."]]
+      },
+      {
+        en: "This happens in order to supply your muscles with the oxygen and nutrients they require.",
+        ko: "이것은 근육에 필요한 산소와 영양소를 공급하기 위해 발생한다.",
+        chunks: [["This happens in order to supply", "이것은 공급하기 위해 발생합니다"], ["your muscles with the oxygen and nutrients", "당신의 근육에 산소와 영양소를"], ["they require.", "그것들이 요구하는"]]
+      },
+      {
+        en: "As a result, the digestion process is paused until the blood returns.",
+        ko: "그 결과, 혈액이 돌아올 때까지 소화 과정이 일시 중지됩니다.",
+        chunks: [["As a result,", "그 결과,"], ["the digestion process is paused", "소화 과정이 일시 중지됩니다"], ["until the blood returns.", "혈액이 돌아올 때까지."]]
+      },
+      {
+        en: "So, whether you're lifting weights or going for a jog, you shouldn't do it with a stomach full of food.",
+        ko: "따라서, 역기를 들든 조깅을 하든, 음식이 가득 찬 위 상태로 그것을 해서는 안 됩니다.",
+        chunks: [["So, whether you're lifting weights", "따라서 당신이 역기를 들든"], ["or going for a jog,", "조깅을 하러 가든,"], ["you shouldn't do it", "그것을 해서는 안 됩니다"], ["with a stomach full of food.", "음식으로 가득 찬 위를 가지고."]]
+      }
+    ]
+  },
+  {
+    id: "p2", name: "공복 운동의 위험성", title: "Timing Is Everything: Part 2",
+    sentences: [
+      {
+        en: "I see. That makes sense. So, does that mean I should exercise on an empty stomach?",
+        ko: "그렇군요. 일리가 있네요. 그럼, 빈속에 운동을 해야 한다는 뜻인가요?",
+        chunks: [["I see. That makes sense.", "그렇군요. 일리가 있네요."], ["So, does that mean", "그럼, 그게 ~라는 뜻인가요"], ["I should exercise on an empty stomach?", "제가 빈속에 운동해야 한다는?"]]
+      },
+      {
+        en: "No, it doesn't. That can also be harmful and unpleasant. This is because the body needs energy to exercise.",
+        ko: "아니요, 그렇지 않습니다. 그것 역시 해롭고 불쾌할 수 있습니다. 이는 신체가 운동하기 위해 에너지가 필요하기 때문입니다.",
+        chunks: [["No, it doesn't.", "아니요, 그렇지 않습니다."], ["That can also be harmful and unpleasant.", "그것 또한 해롭고 불쾌할 수 있습니다."], ["This is because the body needs energy", "이것은 신체가 에너지가 필요하기 때문입니다"], ["to exercise.", "운동하기 위해."]]
+      },
+      {
+        en: "The fuel that provides this energy is glycogen. Carbohydrates in the food we eat are broken down into a kind of sugar called glucose.",
+        ko: "이 에너지를 제공하는 연료가 글리코겐입니다. 우리가 먹는 음식의 탄수화물은 포도당이라고 불리는 일종의 당으로 분해된다.",
+        chunks: [["The fuel that provides this energy", "이 에너지를 제공하는 연료는"], ["is glycogen.", "글리코겐입니다."], ["Carbohydrates in the food we eat", "우리가 먹는 음식 안의 탄수화물은"], ["are broken down into a kind of sugar", "일종의 당으로 분해됩니다"], ["called glucose.", "포도당이라 불리는."]]
+      },
+      {
+        en: "When this glucose is stored in parts of the body, such as the muscles and the liver, it is called glycogen.",
+        ko: "이 포도당이 근육과 간과 같은 신체 일부에 저장될 때, 그것은 글리코겐이라고 불립니다.",
+        chunks: [["When this glucose is stored", "이 포도당이 저장될 때"], ["in parts of the body,", "신체의 여러 부위에,"], ["such as the muscles and the liver,", "근육과 간과 같은,"], ["it is called glycogen.", "그것은 글리코겐이라 불립니다."]]
+      },
+      {
+        en: "This is why exercising on a completely empty stomach—such as when you first wake up in the morning—can be such a challenge.",
+        ko: "이것이 아침에 처음 일어났을 때와 같이 완전히 빈속으로 운동하는 것이 꽤나 힘든 일이 될 수 있는 이유이다.",
+        chunks: [["This is why exercising", "이것이 운동하는 것이 ~한 이유입니다"], ["on a completely empty stomach", "완전히 빈속으로"], ["—such as when you first wake up in the morning—", "—아침에 처음 일어났을 때와 같은—"], ["can be such a challenge.", "큰 힘든 일이 될 수 있는"]]
+      },
+      {
+        en: "Your blood sugar levels are low, and you don't have enough glycogen stored in your body.",
+        ko: "당신의 혈당 수치는 낮고, 체내에 저장된 글리코겐이 충분하지 않습니다.",
+        chunks: [["Your blood sugar levels are low,", "당신의 혈당 수치는 낮습니다,"], ["and you don't have enough glycogen stored", "그리고 충분히 저장된 글리코겐을 가지고 있지 않습니다"], ["in your body.", "당신의 체내에."]]
+      },
+      {
+        en: "If you exercise on an empty stomach, you will most likely lack energy and feel unusually tired.",
+        ko: "빈속에 운동하면 십중팔구 에너지가 부족해지고 유난히 피곤함을 느낄 것입니다.",
+        chunks: [["If you exercise on an empty stomach,", "빈속에 운동한다면,"], ["you will most likely lack energy", "십중팔구 에너지가 부족해질 것입니다"], ["and feel unusually tired.", "그리고 유난히 피곤함을 느낄 것입니다."]]
+      },
+      {
+        en: "There can also be more serious outcomes. Some people end up suffering from nausea and headaches, and others even faint.",
+        ko: "더 심각한 결과도 있을 수 있습니다. 어떤 사람들은 결국 메스꺼움과 두통을 겪게 되고, 다른 사람들은 심지어 기절하기도 한다.",
+        chunks: [["There can also be more serious outcomes.", "더 심각한 결과도 있을 수 있습니다."], ["Some people end up suffering", "어떤 사람들은 결국 고통받게 됩니다"], ["from nausea and headaches,", "메스꺼움과 두통으로부터,"], ["and others even faint.", "그리고 다른 사람들은 심지어 기절합니다."]]
+      },
+      {
+        en: "This is because intense exercise uses up all the glycogen in your muscles.",
+        ko: "이는 격렬한 운동이 근육의 모든 글리코겐을 다 써버리기 때문입니다.",
+        chunks: [["This is because intense exercise", "이것은 격렬한 운동이 ~하기 때문입니다"], ["uses up all the glycogen", "모든 글리코겐을 다 써버린다"], ["in your muscles.", "당신의 근육에 있는."]]
+      }
+    ]
+  },
+  {
+    id: "p3", name: "운동 후 탄수화물 섭취의 중요성", title: "Timing Is Everything: Part 3",
+    sentences: [
+      {
+        en: "So, is it the loss of glycogen that causes us to have low levels of energy?",
+        ko: "우리로 하여금 낮은 에너지 수준을 갖게 하는 것은 바로 글리코겐의 손실인가요?",
+        chunks: [["So, is it the loss of glycogen", "그러면, 바로 글리코겐의 손실인가요?"], ["that causes us to have", "우리로 하여금 가지게 하는 것은"], ["low levels of energy?", "낮은 수준의 에너지를?"]]
+      },
+      {
+        en: "That's correct. For this reason, doctors recommend that people eat food containing carbohydrates within thirty minutes after working out.",
+        ko: "맞습니다. 이러한 이유로 의사들은 사람들이 운동 후 30분 이내에 탄수화물이 포함된 음식을 먹을 것을 권장한다.",
+        chunks: [["That's correct. For this reason,", "맞습니다. 이러한 이유로,"], ["doctors recommend that people eat food", "의사들은 사람들이 음식을 먹을 것을 권장합니다"], ["containing carbohydrates", "탄수화물을 포함하는"], ["within thirty minutes after working out.", "운동 후 30분 이내에."]]
+      },
+      {
+        en: "This replaces the muscle glycogen you have lost.",
+        ko: "이것은 당신이 잃어버린 근육 글리코겐을 보충합니다.",
+        chunks: [["This replaces the muscle glycogen", "이것은 근육 글리코겐을 보충합니다"], ["you have lost.", "당신이 잃어버린."]]
+      },
+      {
+        en: "Basically, you need between one and one and a half grams of carbohydrates for every kilogram you weigh.",
+        ko: "기본적으로 체중 1kg당 1그램에서 1.5그램 사이의 탄수화물이 필요합니다.",
+        chunks: [["Basically, you need", "기본적으로, 당신은 필요합니다"], ["between one and one and a half grams of carbohydrates", "1그램에서 1.5그램 사이의 탄수화물이"], ["for every kilogram you weigh.", "당신의 체중 1킬로그램당."]]
+      },
+      {
+        en: "Let's do the math. If you weigh 60 kilograms, you should try to consume between 60 and 90 grams of carbohydrates after you exercise.",
+        ko: "계산해 봅시다. 당신의 체중이 60kg이라면, 운동 후 60에서 90그램 사이의 탄수화물을 섭취하려고 노력해야 합니다.",
+        chunks: [["Let's do the math.", "계산해 봅시다."], ["If you weigh 60 kilograms,", "만약 당신의 체중이 60킬로그램이라면,"], ["you should try to consume", "당신은 섭취하려고 노력해야 합니다"], ["between 60 and 90 grams of carbohydrates", "60에서 90그램 사이의 탄수화물을"], ["after you exercise.", "운동 후에."]]
+      },
+      {
+        en: "This is equal to about one bowl of white rice or three bananas.",
+        ko: "이것은 흰쌀밥 한 공기 또는 바나나 세 개와 거의 같습니다.",
+        chunks: [["This is equal to", "이것은 ~와 같습니다"], ["about one bowl of white rice", "약 흰쌀밥 한 그릇"], ["or three bananas.", "또는 바나나 세 개와."]]
+      }
+    ]
+  },
+  {
+    id: "p4", name: "운동 전 식사 타이밍", title: "Timing Is Everything: Part 4",
+    sentences: [
+      {
+        en: "That's very interesting. But what about eating before we exercise? Can you explain how long we should wait after eating?",
+        ko: "매우 흥미롭군요. 그렇다면 운동 전 식사는 어떤가요? 밥을 먹고 난 후 우리가 얼마나 오래 기다려야 하는지 설명해 줄 수 있나요?",
+        chunks: [["That's very interesting.", "매우 흥미롭군요."], ["But what about eating before we exercise?", "그렇다면 운동 전 식사는 어떤가요?"], ["Can you explain", "당신은 설명해 줄 수 있나요"], ["how long we should wait after eating?", "식후에 얼마나 오래 기다려야 하는지를?"]]
+      },
+      {
+        en: "Well, as I said before, exercising right after you eat will cause feelings of discomfort.",
+        ko: "음, 제가 전에 말했듯이 밥을 먹은 직후에 운동하는 것은 불편한 느낌을 유발할 것이다.",
+        chunks: [["Well, as I said before,", "음, 제가 전에 말했듯이,"], ["exercising right after you eat", "당신이 식사한 직후에 운동하는 것은"], ["will cause feelings of discomfort.", "불편한 느낌을 유발할 것입니다."]]
+      },
+      {
+        en: "But, if you wait too long to exercise after eating, you'll suffer from a lack of energy.",
+        ko: "하지만 식사 후 운동하기 위해 너무 오래 기다리면, 당신은 에너지 부족을 겪게 될 것입니다.",
+        chunks: [["But, if you wait too long to exercise", "하지만, 운동하기 위해 너무 오래 기다린다면"], ["after eating,", "식사 후에,"], ["you'll suffer from a lack of energy.", "에너지 부족으로 고통받을 것입니다."]]
+      },
+      {
+        en: "The best time to eat before you exercise varies from one to three hours.",
+        ko: "운동 전 식사하기 가장 좋은 시간은 1시간에서 3시간까지 다양하다.",
+        chunks: [["The best time to eat before you exercise", "운동 전 식사하기 가장 좋은 시간은"], ["varies from one to three hours.", "1시간에서 3시간까지 다양합니다."]]
+      },
+      {
+        en: "Basically, it depends on several factors such as the type and amount of food as well as body size, age, and gender.",
+        ko: "기본적으로, 이것은 신체 크기, 연령, 성별뿐만 아니라 음식의 종류와 양 같은 여러 요인에 달려 있습니다.",
+        chunks: [["Basically, it depends on several factors", "기본적으로, 그것은 여러 요인에 달려 있습니다"], ["such as the type and amount of food", "음식의 종류와 양 같은"], ["as well as body size, age, and gender.", "신체 크기, 나이, 그리고 성별뿐만 아니라."]]
+      },
+      {
+        en: "The type of exercise also matters. For extremely active exercise like cycling, I suggest that you wait between one and a half and three hours after eating a moderate-sized meal.",
+        ko: "운동의 종류 또한 중요합니다. 사이클링과 같이 극도로 활동적인 운동의 경우 적당한 양의 식사를 한 후에는 1시간 반에서 3시간 정도 기다릴 것을 제안한다.",
+        chunks: [["The type of exercise also matters.", "운동의 종류 또한 중요합니다."], ["For extremely active exercise like cycling,", "사이클링과 같이 극도로 활동적인 운동의 경우,"], ["I suggest that you wait", "저는 당신이 기다릴 것을 제안합니다"], ["between one and a half and three hours", "1.5시간에서 3시간 사이를"], ["after eating a moderate-sized meal.", "적당한 양의 식사를 한 후에."]]
+      },
+      {
+        en: "But for something more casual, such as golfing, waiting for one hour after a meal should be enough.",
+        ko: "하지만 골프와 같은 좀 더 가벼운 운동의 경우 식후 1시간을 기다리는 것으로 충분할 것입니다.",
+        chunks: [["But for something more casual,", "하지만 좀 더 가벼운 무언가의 경우,"], ["such as golfing,", "골프 같은,"], ["waiting for one hour after a meal", "식후 1시간을 기다리는 것은"], ["should be enough.", "충분할 것입니다."]]
+      },
+      {
+        en: "Clearly, you can wait less after eating a snack. Thank you very much for this fascinating information, Dr. Hill. I'm sure it will be very helpful for all of our viewers.",
+        ko: "간식을 먹은 후라면 당연히 덜 기다려도 됩니다. 흥미로운 정보에 대단히 감사합니다, Hill 박사님. 저는 이것이 우리 모든 시청자에게 매우 유용할 것이라 확신합니다.",
+        chunks: [["Clearly, you can wait less", "분명히, 당신은 덜 기다릴 수 있습니다"], ["after eating a snack.", "간식을 먹은 후라면."], ["Thank you very much", "대단히 감사합니다"], ["for this fascinating information, Dr. Hill.", "이 흥미로운 정보에 대해, Hill 박사님."], ["I'm sure it will be very helpful", "저는 이것이 매우 도움이 될 것이라 확신합니다"], ["for all of our viewers.", "우리의 모든 시청자들에게."]]
+      }
+    ]
+  }
+];
+
+const WRITE = [
+  {ko: "나는 저녁 식사 직후에 운동을 했고 복통을 겪었다.", en: "I worked out right after dinner and got a stomachache.", hint: "work out, right after"},
+  {ko: "당신이 밥을 먹을 때, 피는 음식물을 분해하고 영양소를 흡수하는 것을 돕기 위해 소화 기관으로 몰려든다.", en: "When you eat, blood rushes to the digestive system to help break down the food and absorb its nutrients.", hint: "rush to, to help break down ~ and absorb ~"},
+  {ko: "이것은 근육에 필요한 산소와 영양소를 공급하기 위해 발생한다.", en: "This happens in order to supply your muscles with the oxygen and nutrients they require.", hint: "in order to supply A with B"},
+  {ko: "우리가 먹는 음식의 탄수화물은 포도당이라고 불리는 일종의 당으로 분해된다.", en: "Carbohydrates in the food we eat are broken down into a kind of sugar called glucose.", hint: "be broken down into ~ called ..."},
+  {ko: "이것이 완전히 빈속으로 운동하는 것이 꽤나 힘든 일이 될 수 있는 이유이다.", en: "This is why exercising on a completely empty stomach can be such a challenge.", hint: "This is why -ing ~ can be such a challenge"},
+  {ko: "어떤 사람들은 결국 메스꺼움과 두통을 겪게 되고, 다른 사람들은 심지어 기절하기도 한다.", en: "Some people end up suffering from nausea and headaches, and others even faint.", hint: "end up -ing, suffer from"},
+  {ko: "우리로 하여금 낮은 에너지 수준을 갖게 하는 것은 바로 글리코겐의 손실인가요?", en: "So, is it the loss of glycogen that causes us to have low levels of energy?", hint: "It is ~ that 강조구문 의문문, cause A to-v"},
+  {ko: "이러한 이유로 의사들은 사람들이 운동 후 30분 이내에 탄수화물이 포함된 음식을 먹을 것을 권장한다.", en: "For this reason, doctors recommend that people eat food containing carbohydrates within thirty minutes after working out.", hint: "recommend that S + V원형, containing"},
+  {ko: "당신은 밥을 먹고 난 후 우리가 얼마나 오래 기다려야 하는지 설명해 줄 수 있나요?", en: "Can you explain how long we should wait after eating?", hint: "의문사 + 주어 + 동사 (간접의문문)"},
+  {ko: "밥을 먹은 직후에 운동하는 것은 불편한 느낌을 유발할 것이다.", en: "Exercising right after you eat will cause feelings of discomfort.", hint: "동명사 주어"},
+  {ko: "운동 전 식사하기 가장 좋은 시간은 1시간에서 3시간까지 다양하다.", en: "The best time to eat before you exercise varies from one to three hours.", hint: "varies from A to B"},
+  {ko: "적당한 양의 식사를 한 후에는 1시간 반에서 3시간 정도 기다릴 것을 제안한다.", en: "I suggest that you wait between one and a half and three hours after eating a moderate-sized meal.", hint: "suggest that S + V원형, between A and B"}
+];
+
+const GRAMMAR = [
+  {type: "접속사", q: "The problem is ____ you exercised too soon after eating.", opts: ["that", "what", "which", "where"], a: 0, exp: "보어 역할을 하는 명사절을 이끌고 뒤에 완전한 문장이 오므로 접속사 that이 적절합니다."},
+  {type: "부정사", q: "Blood rushes to the digestive system ____ break down the food.", opts: ["to help", "helping", "helped", "help"], a: 0, exp: "음식 분해를 '돕기 위해' 몰려든다는 목적의 의미이므로 to부정사(to help)가 맞습니다."},
+  {type: "전치사", q: "This happens in order to supply your muscles ____ the oxygen and nutrients.", opts: ["with", "to", "for", "of"], a: 0, exp: "supply A with B 구문으로 'A에게 B를 공급하다'라는 의미입니다."},
+  {type: "분사", q: "Carbohydrates are broken down into a kind of sugar ____ glucose.", opts: ["called", "calling", "calls", "to call"], a: 0, exp: "sugar가 포도당(glucose)이라고 '불리는' 수동 관계이므로 과거분사 called가 수식합니다."},
+  {type: "수동태", q: "When this glucose is ____ in parts of the body, it is called glycogen.", opts: ["stored", "storing", "store", "to store"], a: 0, exp: "포도당(glucose)이 '저장되는' 것이므로 수동태(be stored)가 되어야 합니다."},
+  {type: "관계부사", q: "This is ____ exercising on a completely empty stomach can be a challenge.", opts: ["why", "because", "how", "what"], a: 0, exp: "'This is why + 결과' 구문으로 '이것이 ~한 이유이다'라는 의미를 나타냅니다."},
+  {type: "동명사", q: "Some people end up ____ from nausea and headaches.", opts: ["suffering", "suffer", "to suffer", "suffered"], a: 0, exp: "'end up -ing'는 '결국 ~하게 되다'라는 뜻의 관용 표현입니다."},
+  {type: "당위성 동사", q: "Doctors recommend that people ____ food containing carbohydrates.", opts: ["eat", "ate", "eats", "eating"], a: 0, exp: "recommend(권고하다) 뒤의 that절에는 당위의 의미가 있어 '(should)+동사원형'을 씁니다."},
+  {type: "간접의문문", q: "Can you explain ____ wait after eating?", opts: ["how long we should", "how long should we", "how we should long", "how should long we"], a: 0, exp: "의문사가 이끄는 절이 목적어로 쓰일 때는 '의문사 + 주어 + 동사' 어순인 간접의문문이 되어야 합니다."},
+  {type: "당위성 동사", q: "I suggest that you ____ between one and a half and three hours.", opts: ["wait", "waits", "waited", "waiting"], a: 0, exp: "suggest(제안하다) 뒤의 that절에는 당위(~해야 한다)의 의미가 있어 동사원형을 씁니다."},
+  {type: "동사 형태", q: "If you wait too long ____ after eating, you'll suffer from a lack of energy.", opts: ["to exercise", "exercising", "exercise", "exercised"], a: 0, exp: "wait to-v 형태로 '~하기 위해 기다리다'라는 의미를 만듭니다."},
+  {type: "상관접속사", q: "It depends on several factors such as the type and amount of food ____ body size, age, and gender.", opts: ["as well as", "as well", "and well", "well as"], a: 0, exp: "'~뿐만 아니라'의 의미인 'A as well as B' 구문이 알맞습니다."},
+  {type: "현재완료", q: "This replaces the muscle glycogen you ____ lost.", opts: ["have", "has", "had", "are"], a: 0, exp: "you가 주어이므로 have lost(현재완료)가 올바릅니다."},
+  {type: "수일치", q: "The best time to eat before you exercise ____ from one to three hours.", opts: ["varies", "vary", "varying", "to vary"], a: 0, exp: "주어가 단수인 The best time이므로 단수 동사 varies가 옵니다."},
+  {type: "현재분사 수식", q: "doctors recommend that people eat food ____ carbohydrates.", opts: ["containing", "contained", "contain", "contains"], a: 0, exp: "음식(food)이 탄수화물을 '포함하는' 능동 관계이므로 현재분사 containing이 수식합니다."},
+  {type: "관계대명사 수식", q: "supply your muscles with the oxygen and nutrients they ____.", opts: ["require", "requires", "requiring", "to require"], a: 0, exp: "선행사(oxygen and nutrients)를 수식하는 목적격 관계대명사절에서 주어가 they이므로 동사 require가 옵니다."},
+  {type: "수동태", q: "The digestion process is ____ until the blood returns.", opts: ["paused", "pausing", "pause", "to pause"], a: 0, exp: "소화 과정(process)이 '중지되는' 것이므로 수동태 paused가 알맞습니다."},
+  {type: "상관접속사", q: "whether you're lifting weights ____ going for a jog", opts: ["or", "and", "nor", "but"], a: 0, exp: "'whether A or B' 구문으로 'A이든 B이든'의 의미를 나타냅니다."},
+  {type: "병렬구조", q: "That can also be harmful and ____.", opts: ["unpleasant", "unpleasantly", "unplease", "pleasant"], a: 0, exp: "be 동사의 보어인 형용사 harmful과 and로 병렬연결되어야 하므로 형용사 unpleasant가 맞습니다."},
+  {type: "수일치", q: "The fuel that ____ this energy is glycogen.", opts: ["provides", "provide", "providing", "provided"], a: 0, exp: "주격 관계대명사 that의 선행사가 단수인 The fuel이므로 동사에 s가 붙은 provides가 옵니다."}
+];
+
+const VARIANTS = {
+  "p1": [
+    {type: "내용일치", q: "위 단락의 내용과 일치하지 않는 것은?", sentence: "", opts: ["식후 바로 운동하면 위장 문제를 일으킬 수 있다.", "식사 시 혈액은 소화 기관으로 몰려든다.", "운동을 시작하면 혈액은 근육에서 소화 기관으로 이동한다.", "근육에 혈액이 이동하면 소화 과정은 일시 중지된다."], ans: 2},
+    {type: "어법", q: "어법상 틀린 곳을 고치시오.", sentence: "This happens in order to supply your muscles for the oxygen.", opts: null, ans: "supply A with B 구문이므로 for를 with로 고침"},
+    {type: "빈칸추론", q: "문맥상 빈칸에 알맞은 말은?", sentence: "you shouldn't do it with a stomach [    ] of food.", opts: ["full", "empty", "lack", "free"], ans: 0},
+    {type: "영작", q: "우리말에 맞게 배열하시오. (the problem / exercised / that / is / you / too soon)", sentence: "문제는 당신이 너무 빨리 운동했다는 것이다.", opts: null, ans: "the problem is that you exercised too soon"},
+    {type: "지칭추론", q: "밑줄 친 'it'이 의미하는 것은?", sentence: "whether you're lifting weights or going for a jog, you shouldn't do [it] with a stomach full of food.", opts: ["eating food", "exercising", "digestion process", "lifting weights only"], ans: 1}
+  ],
+  "p2": [
+    {type: "요지추론", q: "이 단락의 핵심 내용은?", sentence: "", opts: ["아침형 인간이 되는 방법", "포도당을 간에 저장하는 원리", "공복 운동이 신체에 미치는 부정적인 영향", "탄수화물이 근육에 흡수되는 과정"], ans: 2},
+    {type: "빈칸추론", q: "빈칸에 들어갈 알맞은 단어는?", sentence: "Some people end up suffering from [    ] and headaches.", opts: ["nausea", "confidence", "hunger", "satisfaction"], ans: 0},
+    {type: "어법", q: "어법상 알맞은 형태를 고르시오.", sentence: "This is ( why / because ) the body needs energy to exercise.", opts: ["why", "because"], ans: 1}, // 앞문장의 이유를 설명하므로 because
+    {type: "영작", q: "우리말에 맞게 빈칸을 채우시오.", sentence: "이것이 빈속으로 운동하는 것이 힘든 일이 될 수 있는 [   ]이다. = This is [   ] exercising on an empty stomach can be a challenge.", opts: null, ans: "이유, why"},
+    {type: "어휘", q: "문맥상 어색한 단어는?", sentence: "If you exercise on an empty stomach, you will most likely ( lack / abundant ) energy.", opts: ["lack", "abundant"], ans: 0}
+  ],
+  "p3": [
+    {type: "주제추론", q: "이 글의 주제로 가장 적절한 것은?", sentence: "", opts: ["다이어트를 위한 칼로리 계산법", "근육 손실의 원인과 예방", "운동 후 탄수화물 섭취의 필요성 및 권장량", "흰쌀밥과 바나나의 영양 성분 비교"], ans: 2},
+    {type: "강조구문", q: "다음 문장을 It is ~ that 강조구문으로 쓰시오. (The loss of glycogen causes us to have low levels of energy.)", sentence: "", opts: null, ans: "It is the loss of glycogen that causes us to have low levels of energy."},
+    {type: "내용일치", q: "60kg인 사람이 운동 후 섭취해야 할 탄수화물의 양은?", sentence: "", opts: ["30~45g", "60~90g", "90~120g", "120~150g"], ans: 1},
+    {type: "어법", q: "어법상 어색한 것을 고르시오.", sentence: "doctors recommend that people ( ate / eat ) food containing carbohydrates.", opts: ["ate", "eat"], ans: 1},
+    {type: "빈칸추론", q: "빈칸에 알맞은 단어는?", sentence: "This is [    ] to about one bowl of white rice.", opts: ["equal", "different", "superior", "inferior"], ans: 0}
+  ],
+  "p4": [
+    {type: "순서배열", q: "우리말에 맞게 어순을 배열하시오. (how long / wait / should / we / explain / can you)", sentence: "우리가 얼마나 오래 기다려야 하는지 설명해 줄 수 있나요?", opts: null, ans: "can you explain how long we should wait"},
+    {type: "내용불일치", q: "의사의 조언과 일치하지 않는 것은?", sentence: "", opts: ["식사 직후의 운동은 불편함을 유발한다.", "운동 전 식사 타이밍은 운동의 종류나 개인의 특성에 따라 다르다.", "자전거 타기와 같은 격렬한 운동은 식후 1시간만 지나면 충분하다.", "가벼운 간식을 먹은 후에는 대기 시간이 더 짧아질 수 있다."], ans: 2},
+    {type: "어휘", q: "문맥상 알맞은 단어를 고르시오.", sentence: "The best time to eat before you exercise ( varies / remains ) from one to three hours.", opts: ["varies", "remains"], ans: 0},
+    {type: "어법", q: "어법상 옳은 것을 고르시오.", sentence: "I suggest that you ( wait / waited ) between one and a half and three hours.", opts: ["wait", "waited"], ans: 0},
+    {type: "빈칸추론", q: "빈칸에 들어갈 알맞은 표현은?", sentence: "exercising right after you eat will cause feelings of [    ].", opts: ["discomfort", "joy", "relief", "satisfaction"], ans: 0}
+  ]
+};
+
+// Ensure variants map correctly
+PASSAGES.forEach(p => {
+  if(!VARIANTS[p.id]) VARIANTS[p.id] = VARIANTS["p1"].map(v => ({...v, q: v.q + " (Sample)"}));
+});
+
+// --- CORE LOGIC ---
+
+// Tab Switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    e.target.classList.add('active');
+    document.getElementById(e.target.dataset.target).classList.add('active');
+    
+    // Stop speech synthesis on tab switch
+    speechSynthesis.cancel();
+  });
+});
+
+const speak = (text) => {
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.9;
+  speechSynthesis.speak(u);
+};
+
+// --- 1. VOCAB TAB ---
+let vocabDeck = [];
+let vocabCurrentIdx = 0;
+let vocabDir = 'en2ko'; // en2ko or ko2en
+let vocabResults = { left: [], up: [], right: [] };
+let cardEl = null;
+
+const renderVocabList = () => {
+  const list = document.getElementById('vocab-list');
+  list.innerHTML = '<h3 style="grid-column: 1 / -1; margin-bottom:20px; font-size:1.3rem; color:var(--accent-gold); border-bottom:1px solid var(--border-color); padding-bottom:10px; text-align:center;">전체 단어장 (60 단어)</h3>';
+  VOCAB.forEach(v => {
+    const span = document.createElement('div');
+    span.className = 'vocab-item';
+    span.innerHTML = `<strong style="color:var(--text-main); font-size:1.1rem; flex:1;">${v[0]}</strong> <span style="color:var(--text-muted); padding:0 15px;">|</span> <span style="color:var(--accent-mint); font-size:1.05rem; flex:1; text-align:right;">${v[1]}</span>`;
+    span.onclick = () => speak(v[0]);
+    list.appendChild(span);
+  });
+};
+renderVocabList();
+
+document.querySelectorAll('.dir-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    document.querySelectorAll('.dir-btn').forEach(b => b.classList.remove('selected'));
+    e.target.classList.add('selected');
+    vocabDir = e.target.dataset.dir;
+  });
+});
+
+document.getElementById('btn-start-vocab').addEventListener('click', () => {
+  document.getElementById('vocab-setup').style.display = 'none';
+  document.getElementById('vocab-game').style.display = 'block';
+  document.getElementById('swipe-indicators').style.display = 'flex';
+  
+  // Shuffle array
+  vocabDeck = [...VOCAB].sort(() => Math.random() - 0.5);
+  vocabResults = { left: [], up: [], right: [] };
+  vocabCurrentIdx = 0;
+  
+  renderNextCard();
+});
+
+const renderNextCard = () => {
+  const container = document.getElementById('card-container');
+  container.style.display = 'block';
+  container.innerHTML = '';
+  
+  if (vocabCurrentIdx >= vocabDeck.length) {
+    endVocabRound();
+    return;
+  }
+  
+  const v = vocabDeck[vocabCurrentIdx];
+  const frontText = vocabDir === 'en2ko' ? v[0] : v[1];
+  const backText = vocabDir === 'en2ko' ? v[1] : v[0];
+  
+  cardEl = document.createElement('div');
+  cardEl.className = 'card';
+  cardEl.innerHTML = `
+    <div class="card-face card-front">${frontText}</div>
+    <div class="card-face card-back">${backText}</div>
+  `;
+  container.appendChild(cardEl);
+  
+  if(vocabDir === 'en2ko') speak(v[0]);
+  
+  setupCardEvents(cardEl, v);
+};
+
+const setupCardEvents = (card, wordData) => {
+  let startX = 0, startY = 0, currentX = 0, currentY = 0;
+  let isDragging = false, moved = false;
+  
+  const onDown = (e) => {
+    isDragging = true;
+    moved = false;
+    startX = e.clientX || e.touches[0].clientX;
+    startY = e.clientY || e.touches[0].clientY;
+    card.style.transition = 'none';
+  };
+  
+  const onMove = (e) => {
+    if(!isDragging) return;
+    const clientX = e.clientX || (e.touches ? e.touches[0].clientX : startX);
+    const clientY = e.clientY || (e.touches ? e.touches[0].clientY : startY);
+    currentX = clientX - startX;
+    currentY = clientY - startY;
+    
+    if(Math.abs(currentX) > 5 || Math.abs(currentY) > 5) moved = true;
+    
+    const rotate = currentX * 0.1;
+    card.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${rotate}deg)`;
+    card.style.opacity = 1 - (Math.max(Math.abs(currentX), Math.abs(currentY)) / 400);
+  };
+  
+  const onUp = () => {
+    if(!isDragging) return;
+    isDragging = false;
+    card.style.transition = 'transform 0.5s, opacity 0.5s';
+    
+    const threshold = 80;
+    if (currentX < -threshold) processCardSwipe('left', wordData);
+    else if (currentX > threshold) processCardSwipe('right', wordData);
+    else if (currentY < -threshold) processCardSwipe('up', wordData);
+    else {
+      // Snap back
+      card.style.transform = card.classList.contains('flip') ? 'rotateY(180deg)' : '';
+      card.style.opacity = '1';
+    }
+  };
+  
+  // Mouse / Touch
+  card.addEventListener('mousedown', onDown);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+  
+  card.addEventListener('touchstart', onDown, {passive: true});
+  window.addEventListener('touchmove', onMove, {passive: true});
+  window.addEventListener('touchend', onUp);
+  
+  card.addEventListener('click', () => {
+    if(moved) return; // Prevent flip on drag
+    card.style.transform = ''; 
+    card.style.opacity = '1';
+    card.classList.toggle('flip');
+    if(card.classList.contains('flip') && vocabDir === 'ko2en') {
+      speak(wordData[0]); // speak english on flip if ko2en
+    }
+  });
+  
+  // Keyboard
+  document.onkeydown = (e) => {
+    if(document.getElementById('tab-vocab').classList.contains('active') && cardEl) {
+      if(e.key === 'ArrowLeft') processCardSwipe('left', wordData);
+      if(e.key === 'ArrowRight') processCardSwipe('right', wordData);
+      if(e.key === 'ArrowUp') processCardSwipe('up', wordData);
+      if(e.key === ' ' || e.key === 'ArrowDown') card.click();
+    }
+  };
+};
+
+const processCardSwipe = (dir, wordData) => {
+  document.onkeydown = null;
+  vocabResults[dir].push(wordData);
+  cardEl.style.transform = dir === 'left' ? 'translate(-300px, 0)' : dir === 'right' ? 'translate(300px, 0)' : 'translate(0, -300px)';
+  cardEl.style.opacity = '0';
+  
+  setTimeout(() => {
+    vocabCurrentIdx++;
+    renderNextCard();
+  }, 300);
+};
+
+const endVocabRound = () => {
+  const container = document.getElementById('card-container');
+  const stats = document.getElementById('vocab-stats');
+  container.style.display = 'none';
+  stats.style.display = 'block';
+  
+  const toReview = [...vocabResults.left, ...vocabResults.up];
+  
+  stats.innerHTML = `
+    <h3 style="color:var(--accent-gold); font-size:1.6rem; margin-bottom:15px; border-bottom:1px solid var(--border-color); padding-bottom:15px;">학습 결과</h3>
+    <p class="mt-10" style="font-size:1.2rem;">완벽히 앎 (통과): <span style="color:var(--accent-mint); font-weight:bold;">${vocabResults.right.length}</span>개</p>
+    <p style="font-size:1.2rem;">헷갈림: <span style="color:var(--accent-purple); font-weight:bold;">${vocabResults.up.length}</span>개</p>
+    <p style="font-size:1.2rem;">모름: <span style="color:var(--danger); font-weight:bold;">${vocabResults.left.length}</span>개</p>
+  `;
+  
+  if (toReview.length > 0) {
+    stats.innerHTML += `
+      <p class="mt-20" style="color:var(--text-muted); font-size:1rem;">재학습이 필요한 단어가 ${toReview.length}개 있습니다.</p>
+      <button class="btn btn-primary mt-10" id="btn-vocab-retry" style="padding:12px 25px; font-size:1.1rem; margin-top:20px;">재학습 하기</button>
+    `;
+    document.getElementById('btn-vocab-retry').onclick = () => {
+      stats.style.display = 'none';
+      vocabDeck = toReview;
+      vocabResults = { left: [], up: [], right: [] };
+      vocabCurrentIdx = 0;
+      renderNextCard();
+    };
+  } else {
+    stats.innerHTML += `
+      <h2 class="mt-20" style="color:var(--accent-mint); font-size:1.8rem; margin-top:25px;">모든 단어를 마스터했습니다! 🎉</h2>
+      <button class="btn btn-gold mt-10" onclick="location.reload()" style="padding:12px 25px; font-size:1.1rem; margin-top:20px;">처음부터 다시</button>
+    `;
+  }
+};
+
+
+// --- 2. CHUNKING TAB ---
+const renderChunkSelector = () => {
+  const sel = document.getElementById('chunk-p-selector');
+  PASSAGES.forEach((p, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (idx === 0 ? 'btn-primary' : '');
+    btn.innerText = p.name;
+    btn.onclick = () => {
+      sel.querySelectorAll('.btn').forEach(b => b.classList.remove('btn-primary'));
+      btn.classList.add('btn-primary');
+      renderChunkContent(p.id, 'show-all');
+    };
+    sel.appendChild(btn);
+  });
+};
+
+const renderChunkContent = (pid, mode) => {
+  const content = document.getElementById('chunk-content');
+  const passage = PASSAGES.find(p => p.id === pid);
+  let html = `<h2 style="color:var(--accent-gold); margin-bottom:25px; font-size:1.5rem; border-left:4px solid var(--accent-gold); padding-left:10px;">${passage.title}</h2>`;
+  
+  passage.sentences.forEach((s, idx) => {
+    html += `
+      <div class="chunk-sentence" id="s-${idx}">
+        <div class="chunk-header">
+          <div style="flex:1;">
+            <div class="chunk-full-en" onclick="speak('${s.en.replace(/'/g, "\\'")}')">${s.en}</div>
+            <div class="chunk-full-ko">${s.ko}</div>
+          </div>
+          <button class="btn btn-gold" onclick="resetChunkBox('s-${idx}', '${mode}')" style="white-space: nowrap; margin-left: 20px; align-self:center;">↻ 다시</button>
+        </div>
+        <div class="chunk-parts">
+    `;
+    
+    s.chunks.forEach(c => {
+      const enClass = mode === 'hide-en' ? 'hidden-chunk chunk-en' : 'chunk-en';
+      const koClass = mode === 'hide-ko' ? 'hidden-chunk chunk-ko' : 'chunk-ko';
+      
+      html += `
+        <div class="chunk-item">
+          <span class="${enClass}" onclick="revealChunk(this, true, '${c[0].replace(/'/g, "\\'")}')">${c[0]}</span>
+          <span class="${koClass}" onclick="revealChunk(this, false, null)">${c[1]}</span>
+        </div>
+      `;
+    });
+    html += `</div></div>`;
+  });
+  content.innerHTML = html;
+};
+
+window.revealChunk = (el, isEn, text) => {
+  if (el.classList.contains('hidden-chunk')) {
+    el.classList.remove('hidden-chunk');
+    if(isEn && text) speak(text);
+  } else if (isEn && text) {
+    speak(text); // speak even if already revealed
+  }
+};
+
+window.resetChunkBox = (id, mode) => {
+  const box = document.getElementById(id);
+  box.querySelectorAll('.chunk-en').forEach(el => {
+    if(mode === 'hide-en') el.classList.add('hidden-chunk');
+    else el.classList.remove('hidden-chunk');
+  });
+  box.querySelectorAll('.chunk-ko').forEach(el => {
+    if(mode === 'hide-ko') el.classList.add('hidden-chunk');
+    else el.classList.remove('hidden-chunk');
+  });
+};
+
+document.querySelectorAll('.chunk-mode-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    document.querySelectorAll('.chunk-mode-btn').forEach(b => b.classList.remove('btn-primary'));
+    e.target.classList.add('btn-primary');
+    const pid = document.querySelector('#chunk-p-selector .btn-primary').innerText;
+    const actualPid = PASSAGES.find(p => p.name === pid).id;
+    renderChunkContent(actualPid, e.target.dataset.mode);
+  });
+});
+
+renderChunkSelector();
+renderChunkContent(PASSAGES[0].id, 'show-all');
+
+
+// --- 3. WRITING TAB ---
+let writeMode = 'arrange';
+
+const renderWriteContent = () => {
+  const content = document.getElementById('write-content');
+  content.innerHTML = '';
+  
+  WRITE.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'write-item';
+    
+    let interfaceHtml = '';
+    if (writeMode === 'arrange') {
+      const words = item.en.split(' ').sort(() => Math.random() - 0.5);
+      const bankId = `bank-${idx}`;
+      const slotId = `slot-${idx}`;
+      
+      interfaceHtml = `
+        <div class="word-slot" id="${slotId}" onclick="handleWordMove(event, '${bankId}')"></div>
+        <div class="word-bank" id="${bankId}" onclick="handleWordMove(event, '${slotId}')">
+          ${words.map(w => `<span class="word-chip">${w}</span>`).join('')}
+        </div>
+      `;
+    } else {
+      interfaceHtml = `<textarea class="write-textarea" id="ta-${idx}" style="display:block;" placeholder="Type your answer here..."></textarea>`;
+    }
+    
+    div.innerHTML = `
+      <div class="write-ko"><span style="color:var(--accent-gold);">${idx+1}.</span> ${item.ko}</div>
+      ${writeMode === 'hint' ? `<div class="write-hint">[Hint] ${item.hint}</div>` : ''}
+      ${interfaceHtml}
+      <button class="btn btn-success" onclick="checkWrite(${idx}, '${item.en.replace(/'/g, "\\'")}')" style="padding:10px 20px; font-size:1.05rem;">확인/채점</button>
+      <button class="btn btn-gold ml-10" onclick="resetWrite(${idx})" style="padding:10px 20px; font-size:1.05rem;">↻ 다시</button>
+      <div class="write-result" id="res-${idx}"></div>
+    `;
+    content.appendChild(div);
+  });
+};
+
+document.querySelectorAll('.write-mode-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    document.querySelectorAll('.write-mode-btn').forEach(b => b.classList.remove('btn-primary'));
+    e.target.classList.add('btn-primary');
+    writeMode = e.target.dataset.mode;
+    renderWriteContent();
+  });
+});
+
+window.handleWordMove = (e, targetId) => {
+  if (e.target.classList.contains('word-chip')) {
+    document.getElementById(targetId).appendChild(e.target);
+  }
+};
+
+window.checkWrite = (idx, answerText) => {
+  let userText = "";
+  if (writeMode === 'arrange') {
+    const slots = document.getElementById(`slot-${idx}`).querySelectorAll('.word-chip');
+    userText = Array.from(slots).map(s => s.innerText).join(' ');
+  } else {
+    userText = document.getElementById(`ta-${idx}`).value.trim();
+  }
+  
+  const cleanAns = answerText.replace(/[.,?!:]/g, '').toLowerCase().split(' ');
+  const cleanUser = userText.replace(/[.,?!:]/g, '').toLowerCase().split(' ').filter(w=>w);
+  
+  let resultHtml = "";
+  let i = 0, j = 0;
+  
+  // Basic comparison
+  while(i < cleanUser.length || j < cleanAns.length) {
+    const u = cleanUser[i];
+    const a = cleanAns[j];
+    
+    if (u === a) {
+      resultHtml += `<span class="res-word res-correct">${u}</span> `;
+      i++; j++;
+    } else if (cleanAns.slice(j).includes(u)) {
+      resultHtml += `<span class="res-word res-missing">[${a}]</span> `;
+      j++;
+    } else if (cleanUser.slice(i).includes(a)) {
+      resultHtml += `<span class="res-word res-extra">${u}</span> `;
+      i++;
+    } else {
+      if(u) resultHtml += `<span class="res-word res-wrong">${u}</span>`;
+      if(a) resultHtml += `<span class="res-word res-correction">→ ${a}</span> `;
+      i++; j++;
+    }
+  }
+  
+  const resDiv = document.getElementById(`res-${idx}`);
+  resDiv.style.display = 'block';
+  resDiv.innerHTML = `
+    <div>${resultHtml}</div>
+    <div class="res-answer">정답: ${answerText}</div>
+  `;
+};
+
+window.resetWrite = (idx) => {
+  document.getElementById(`res-${idx}`).style.display = 'none';
+  if (writeMode === 'arrange') {
+    renderWriteContent(); // Re-render to shuffle
+  } else {
+    document.getElementById(`ta-${idx}`).value = '';
+  }
+};
+
+renderWriteContent();
+
+
+// --- 4. GRAMMAR GAME ---
+let gScore = 0, gCombo = 0, gIdx = 0;
+let gQuestions = [];
+let gMistakes = [];
+
+const initGrammar = () => {
+  gQuestions = [...GRAMMAR].sort(() => Math.random() - 0.5).slice(0, 20);
+  gScore = 0; gCombo = 0; gIdx = 0; gMistakes = [];
+  document.getElementById('g-result-screen').style.display = 'none';
+  document.getElementById('grammar-game-area').style.display = 'block';
+  renderGrammarQ();
+};
+
+const renderGrammarQ = () => {
+  document.getElementById('g-progress').innerText = `문제: ${gIdx + 1} / ${gQuestions.length}`;
+  document.getElementById('g-score').innerText = `점수: ${gScore}`;
+  
+  const comboEl = document.getElementById('g-combo');
+  if (gCombo >= 3) {
+    comboEl.style.display = 'inline';
+    comboEl.innerText = `🔥 ${gCombo} Combo!`;
+  } else {
+    comboEl.style.display = 'none';
+  }
+  
+  const q = gQuestions[gIdx];
+  document.getElementById('g-q-text').innerHTML = `<strong style="color:var(--accent-purple); margin-right:10px;">[${q.type}]</strong> ${q.q}`;
+  
+  const optsArea = document.getElementById('g-opts-area');
+  optsArea.innerHTML = '';
+  q.opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'g-opt';
+    btn.innerText = `①②③④⑤`.charAt(idx) + ` ${opt}`;
+    btn.onclick = () => checkGrammar(idx, btn);
+    optsArea.appendChild(btn);
+  });
+  
+  document.getElementById('g-exp-area').style.display = 'none';
+  document.getElementById('g-next-btn').style.display = 'none';
+};
+
+const checkGrammar = (selectedIdx, btnEl) => {
+  const optsBtns = document.querySelectorAll('.g-opt');
+  optsBtns.forEach(b => b.onclick = null); // disable clicks
+  
+  const q = gQuestions[gIdx];
+  const expArea = document.getElementById('g-exp-area');
+  expArea.innerHTML = `<strong style="color:var(--accent-mint); font-size:1.2rem;">정답: ${q.opts[q.a]}</strong><br><br>${q.exp}`;
+  expArea.style.display = 'block';
+  
+  if (selectedIdx === q.a) {
+    btnEl.classList.add('correct');
+    gCombo++;
+    gScore += 10 + (gCombo >= 3 ? 5 : 0);
+  } else {
+    btnEl.classList.add('wrong');
+    optsBtns[q.a].classList.add('correct');
+    gCombo = 0;
+    gMistakes.push(q);
+  }
+  
+  document.getElementById('g-score').innerText = `점수: ${gScore}`;
+  document.getElementById('g-next-btn').style.display = 'inline-block';
+};
+
+document.getElementById('g-next-btn').addEventListener('click', () => {
+  gIdx++;
+  if (gIdx >= gQuestions.length) showGrammarResult();
+  else renderGrammarQ();
+});
+
+const showGrammarResult = () => {
+  document.getElementById('grammar-game-area').style.display = 'none';
+  const resScreen = document.getElementById('g-result-screen');
+  resScreen.style.display = 'block';
+  
+  document.getElementById('g-final-score').innerHTML = `
+    최종 점수: <span style="color:var(--accent-gold); font-weight:bold;">${gScore}</span>점<br>
+    정답률: ${Math.round(((20 - gMistakes.length)/20)*100)}%
+  `;
+};
+
+document.getElementById('btn-g-restart').onclick = initGrammar;
+document.getElementById('btn-g-review').onclick = () => {
+  const revArea = document.getElementById('g-review-area');
+  revArea.style.display = 'block';
+  revArea.innerHTML = '<h3 style="color:var(--accent-mint); margin-bottom:20px; font-size:1.4rem; border-bottom:1px solid var(--accent-mint); padding-bottom:10px;">틀린 문제 복습</h3>';
+  
+  const list = gMistakes.length > 0 ? gMistakes : gQuestions;
+  
+  list.forEach((q, i) => {
+    revArea.innerHTML += `
+      <div style="background:var(--box-bg); padding:25px; border-radius:10px; margin-bottom:25px; border:1px solid var(--border-color); box-shadow:0 4px 6px rgba(0,0,0,0.15);">
+        <div style="font-family:var(--font-en); font-weight:bold; margin-bottom:15px; font-size:1.2rem; line-height:1.5; color:#fff;">${i+1}. ${q.q}</div>
+        <div style="color:var(--accent-mint); margin-bottom:12px; font-size:1.1rem; font-weight:bold;">정답: ${q.opts[q.a]}</div>
+        <div style="font-size:1.05rem; color:var(--text-main); line-height:1.6; background:rgba(137,87,229,0.1); padding:15px; border-radius:6px; border-left:4px solid var(--accent-purple);">${q.exp}</div>
+      </div>
+    `;
+  });
+};
+
+initGrammar();
+
+
+// --- 5. VARIANTS TAB ---
+const renderVariantSelector = () => {
+  const sel = document.getElementById('variant-p-selector');
+  PASSAGES.forEach((p, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (idx === 0 ? 'btn-primary' : '');
+    btn.innerText = p.name;
+    btn.onclick = () => {
+      sel.querySelectorAll('.btn').forEach(b => b.classList.remove('btn-primary'));
+      btn.classList.add('btn-primary');
+      renderVariantContent(p.id);
+    };
+    sel.appendChild(btn);
+  });
+};
+
+const renderVariantContent = (pid) => {
+  const content = document.getElementById('variant-content');
+  const passageObj = PASSAGES.find(p => p.id === pid);
+  const vList = VARIANTS[pid];
+  
+  const fullText = passageObj.sentences.map(s => s.en).join(' ');
+  
+  let html = `
+    <div class="variant-box">
+      <div class="v-passage">${fullText}</div>
+  `;
+  
+  vList.forEach((v, idx) => {
+    html += `
+      <div class="v-q-box">
+        <span class="v-q-type">${v.type}</span>
+        <div class="v-q">${idx+1}. ${v.q}</div>
+        ${v.sentence ? `<div class="v-sentence">${v.sentence}</div>` : ''}
+        ${v.opts ? `
+          <div class="v-opts">
+            ${v.opts.map((o, i) => `<div class="v-opt-item">①②③④⑤`.charAt(i) + ` ${o}</div>`).join('')}
+          </div>
+        ` : ''}
+        <button class="btn btn-gold mt-10" onclick="document.getElementById('ans-${pid}-${idx}').style.display='block'" style="padding: 10px 20px; font-size:1.05rem;">정답·해설 보기</button>
+        <div class="v-ans-box" id="ans-${pid}-${idx}">
+          <div class="v-ans-text">정답: ${v.opts ? `①②③④⑤`.charAt(v.ans) + ` ` + v.opts[v.ans] : v.ans}</div>
+        </div>
+      </div>
+    `;
+  });
+  
+  html += `</div>`;
+  content.innerHTML = html;
+};
+
+renderVariantSelector();
+renderVariantContent(PASSAGES[0].id);
+
+</script>
+</body>
+</html>
